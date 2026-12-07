@@ -1,0 +1,194 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="スタディますたー | プライバシーポリシー">
+    <div class="container stm-theme">
+        <a href="/MathRunner-Lab/" class="nav-back">← トップページへ戻る</a>
+
+        <div class="header">
+            <img src="/MathRunner-Lab/stm_app_icon.png" alt="スタディますたー アイコン" class="header-icon" />
+            <h1>スタディますたー</h1>
+            <p>プライバシーポリシー</p>
+        </div>
+
+        <div class="content">
+            <p class="updated">制定日: 2026年12月7日</p>
+
+            <p>「スタディますたー」(以下「本アプリ」)は、MathRunner Lab(以下「開発者」)が提供する、勉強時間の計画・記録・ふりかえりのためのアプリです。本アプリは、生徒の名前などの<strong>個人を特定できる情報を、端末の外に送らない</strong>ように作られています。</p>
+
+            <div class="point">
+                <p class="point-title">このポリシーのポイント</p>
+                <ul>
+                    <li>名前・学校名は、端末の中だけに保存します</li>
+                    <li>勉強の記録は、利用者自身の iCloud に保存します。開発者は見ることができません</li>
+                    <li>クラスで共有するのは、配信の内容と出席番号だけです。共有された情報から個人を特定することはできません</li>
+                    <li>広告・分析・追跡(トラッキング)は行いません</li>
+                </ul>
+            </div>
+
+            <h2>1. 情報を保存する場所</h2>
+            <table>
+                <thead>
+                    <tr><th>保存する場所</th><th>情報</th><th>見られる人</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>端末の中</td>
+                        <td>生徒の名前、学校名</td>
+                        <td>その端末の利用者だけ</td>
+                    </tr>
+                    <tr>
+                        <td>利用者自身の iCloud</td>
+                        <td>勉強の計画と記録、ミッション、ふりかえり</td>
+                        <td>利用者本人だけ(同じ Apple アカウントの端末で同期)</td>
+                    </tr>
+                    <tr>
+                        <td>クラスの共有の場所<br /><span class="note">(Apple の CloudKit)</span></td>
+                        <td>クラスの情報(下の 2.)</td>
+                        <td>そのクラスの先生と、先生が許可した生徒だけ</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>2. クラスで共有する情報</h2>
+            <p>クラスを使う場合だけ、次の情報を共有します。</p>
+            <ul>
+                <li>先生が配信する時間割・課題・連絡・行事・考査などの内容</li>
+                <li>生徒がクラスに参加する時の出席番号</li>
+                <li>生徒から先生への課題の提案</li>
+                <li>「今、クラスで◯人が勉強中」の人数</li>
+            </ul>
+            <p>生徒の名前は共有しません。先生の端末では、先生が自分の端末に登録した名簿と出席番号を照らし合わせて名前を表示します。また、勉強中の表示は人数だけで、誰が勉強しているかは表示しません。</p>
+            <p>クラスの参加者の区別には、Apple が発行する識別子(個人を特定できない英数字)を使います。チャットや公開の投稿の機能はありません。</p>
+
+            <h2>3. 情報を使う目的</h2>
+            <p>情報は、本アプリの機能(計画と記録、端末どうしの同期、クラスへの配信)のためだけに使います。広告、利用状況の分析、ほかのアプリやウェブサイトをまたいだ追跡には使いません。本アプリには、広告や分析のための外部のサービスは組み込まれていません。</p>
+
+            <h2>4. 第三者への提供</h2>
+            <p>開発者は、法令にもとづく場合を除き、情報を第三者に提供しません。</p>
+
+            <h2>5. 費用と購入</h2>
+            <p><strong>生徒は、すべての機能を無料で使えます。</strong>一人で使う場合も、クラスに参加する場合も、費用はかかりません。アプリの中で生徒に購入を求めることもありません。</p>
+            <p>費用がかかるのは、先生がクラスを作って配信するための「先生ライセンス」だけです。購入は Apple の App Store を通して行われ、お支払いの情報は開発者には届きません。</p>
+
+            <h2>6. 情報の削除</h2>
+            <ul>
+                <li>端末の中の情報は、本アプリを削除すると消えます</li>
+                <li>iCloud の情報は、「設定」→ Apple アカウント → iCloud →「ストレージを管理」から削除できます</li>
+                <li>クラスの情報は、生徒はクラスから抜けることで、先生はクラスを消すことで、共有をやめられます</li>
+            </ul>
+
+            <h2>7. このポリシーの変更</h2>
+            <p>このポリシーを変更する場合は、このページでお知らせします。</p>
+
+            <h2>8. お問い合わせ</h2>
+            <p>本アプリやこのポリシーについてのお問い合わせは、<a href="/MathRunner-Lab/#contact">開発者ページのお問い合わせフォーム</a>から、対象アプリに「スタディますたー」を選んでご連絡ください。</p>
+            <p class="signature">開発者: MathRunner Lab</p>
+        </div>
+    </div>
+</Layout>
+
+<style>
+    .stm-theme {
+        --stm-teal: #3F8F89;
+        --stm-teal-light: #E6F2F1;
+    }
+    .container {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 4rem;
+        color: #1f2a2a;
+        font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+        line-height: 1.8;
+    }
+    .nav-back {
+        display: inline-block;
+        color: var(--stm-teal);
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+    .header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .header-icon {
+        width: 96px;
+        height: 96px;
+        border-radius: 22px;
+        box-shadow: 0 6px 18px rgba(63, 143, 137, 0.35);
+    }
+    .header h1 {
+        margin: 0.8rem 0 0.2rem;
+        font-size: 2rem;
+    }
+    .header p {
+        margin: 0;
+        color: #5b6b6a;
+        font-size: 1.1rem;
+    }
+    .content {
+        background: #fff;
+        border: 1.5px solid rgba(63, 143, 137, 0.35);
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    .content h2 {
+        color: var(--stm-teal);
+        font-size: 1.2rem;
+        margin: 2rem 0 0.5rem;
+        padding-left: 0.6rem;
+        border-left: 4px solid var(--stm-teal);
+    }
+    .content ul {
+        padding-left: 1.3rem;
+    }
+    .content a {
+        color: var(--stm-teal);
+        font-weight: 600;
+    }
+    .point {
+        background: var(--stm-teal-light);
+        border-radius: 16px;
+        padding: 1rem 1.4rem;
+        margin: 1.5rem 0;
+    }
+    .point-title {
+        margin: 0;
+        font-weight: 700;
+        color: var(--stm-teal);
+    }
+    .point ul { margin: 0.4rem 0 0; }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+    }
+    th, td {
+        border: 1px solid rgba(63, 143, 137, 0.3);
+        padding: 0.6rem 0.8rem;
+        text-align: left;
+        vertical-align: top;
+    }
+    th {
+        background: var(--stm-teal-light);
+        color: var(--stm-teal);
+    }
+    .note { color: #5b6b6a; font-size: 0.85rem; }
+    .updated {
+        color: #5b6b6a;
+        font-size: 0.9rem;
+        text-align: right;
+        margin-top: 0;
+    }
+    .signature {
+        text-align: right;
+        margin-top: 2rem;
+    }
+    @media (max-width: 600px) {
+        .container { padding: 1rem; }
+        .content { padding: 1.2rem; }
+    }
+</style>
