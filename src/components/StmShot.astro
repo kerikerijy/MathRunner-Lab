@@ -1,0 +1,72 @@
+---
+// スタディますたーの使い方のページのスクショ(2026-12-15)。
+// public/stm_guide/<id>.png を置くと画像が出る。まだ無い時は「撮るスクショ」の枠を出す(撮り忘れが一目で分かる)。
+// 撮るものの一覧は StudyMaster の .agent/prep/2026-12-15_使い方のページ.md
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+    /** ファイル名(拡張子なし)。例: S01 */
+    id: string;
+    /** 画像の下の説明 */
+    caption: string;
+    /** iPhone の縦長のスクショは細く出す */
+    device?: 'ipad' | 'iphone';
+}
+
+const { id, caption, device = 'ipad' } = Astro.props;
+const file = ['png', 'jpg', 'jpeg'].find((ext) => fs.existsSync(path.join(process.cwd(), 'public', 'stm_guide', `${id}.${ext}`)));
+const src = file ? `/MathRunner-Lab/stm_guide/${id}.${file}` : null;
+---
+
+<figure class={`stm-shot stm-shot-${device}`}>
+    {src ? (
+        <img src={src} alt={caption} loading="lazy" />
+    ) : (
+        <div class="stm-shot-placeholder">
+            <span class="stm-shot-id">📷 {id}</span>
+            <span>{caption}</span>
+        </div>
+    )}
+    <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+    .stm-shot {
+        margin: 1rem auto 1.5rem;
+        text-align: center;
+    }
+    .stm-shot-ipad { max-width: 620px; }
+    .stm-shot-iphone { max-width: 280px; }
+    .stm-shot img {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(63, 143, 137, 0.3);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    .stm-shot-placeholder {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        justify-content: center;
+        align-items: center;
+        aspect-ratio: 4 / 3;
+        border: 2px dashed rgba(63, 143, 137, 0.5);
+        border-radius: 14px;
+        background: #f3f8f7;
+        color: #5b6b6a;
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+    .stm-shot-iphone .stm-shot-placeholder { aspect-ratio: 9 / 19; }
+    .stm-shot-id {
+        font-weight: 700;
+        color: #3F8F89;
+        font-size: 1.1rem;
+    }
+    figcaption {
+        margin-top: 0.4rem;
+        color: #5b6b6a;
+        font-size: 0.85rem;
+    }
+</style>

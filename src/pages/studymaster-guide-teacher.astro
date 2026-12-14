@@ -1,0 +1,153 @@
+---
+// スタディますたー 使い方(先生の方)。2026-12-15 下書き。
+// スクショは public/stm_guide/T01.png… を置くと出る(StmShot)。撮るものの一覧は StudyMaster の .agent/prep/2026-12-15_使い方のページ.md
+import StudyMasterGuide from '../layouts/StudyMasterGuide.astro';
+import StmShot from '../components/StmShot.astro';
+---
+
+<StudyMasterGuide
+    title="使い方(先生の方)"
+    audience="teacher"
+    lead="クラスを作って参加コードを配るだけで、時間割・時間割変更・課題・小テスト・連絡・考査・行事を生徒に届けられます。生徒の名前はクラウドに送りません。"
+>
+    <div class="toc">
+        <p>もくじ</p>
+        <ol>
+            <li><a href="#license">先生モードを使う</a></li>
+            <li><a href="#class">クラスを作る</a></li>
+            <li><a href="#roster">名簿を入れる</a></li>
+            <li><a href="#members">生徒を迎える(参加の許可)</a></li>
+            <li><a href="#timetable">時間割と時間割変更を配信する</a></li>
+            <li><a href="#items">課題・小テスト・連絡を配信する</a></li>
+            <li><a href="#events">行事を CSV でまとめて配信する</a></li>
+            <li><a href="#exams">定期考査(ミッション)を配信する</a></li>
+            <li><a href="#studying">今、クラスで〇人が勉強中</a></li>
+            <li><a href="#demo">生徒の見え方を確かめる</a></li>
+            <li><a href="#coteach">ほかの先生と一緒に持つ・引き継ぐ</a></li>
+            <li><a href="#remove">クラスを消す・閉じる</a></li>
+            <li><a href="#faq">困ったときは</a></li>
+        </ol>
+    </div>
+
+    <h2 id="license">1. 先生モードを使う</h2>
+    <ol class="steps">
+        <li>はじめの画面で <span class="btn">先生として使う</span> を選びます</li>
+        <li>先生ライセンス(買い切り 3,000円 / 1年ごと 1,200円)を選びます。オファーコードをもらった方は <span class="btn">コードを使う</span></li>
+    </ol>
+    <StmShot id="T01" caption="先生ライセンスの画面" />
+    <div class="tip">
+        <strong>先生の端末について</strong>
+        先生モードは iCloud(Apple アカウント)を使います。Apple アカウントでサインインしていない学校の端末では使えないので、サインインしている自分の端末(iPhone・iPad)で使ってください。学校の MDM で配られた端末は、買わずに使えます。
+    </div>
+
+    <h2 id="class">2. クラスを作る</h2>
+    <h3>1クラスずつ作る</h3>
+    <ol class="steps">
+        <li>クラスのタブで <span class="btn">クラスを作る</span></li>
+        <li>クラス名(例: 1年6組)と年度を入れて <span class="btn">作る</span></li>
+        <li>参加コード(8文字)が出ます。これを生徒に伝えます</li>
+    </ol>
+    <StmShot id="T02" caption="クラスのタブ(参加コード)" />
+    <h3>CSV でまとめて作る</h3>
+    <p>学校・学年・組・科目・時間割・校時を CSV でまとめて登録できます。<span class="btn">クラスを作る</span> →<span class="btn">CSV からまとめて作る</span> で CSV を読み込み、作るクラスを選びます。自分のクラスだけを選んで作ることもできます。</p>
+    <StmShot id="T03" caption="CSV からまとめて作る" />
+
+    <h2 id="roster">3. 名簿を入れる</h2>
+    <p>Excel などから「出席番号」と「名前」の2列をコピーして、クラスのタブの <span class="btn">名簿を貼り付ける</span> で貼ります。申し込みに名前が出るので、許可するのが楽になります。</p>
+    <StmShot id="T04" caption="名簿を貼り付ける" />
+    <div class="tip">
+        <strong>名簿はこの端末だけに置きます</strong>
+        生徒の名前はクラウドに送りません。端末を替える時やアプリを入れ直す時は、元の Excel から貼り直してください。
+    </div>
+
+    <h2 id="members">4. 生徒を迎える(参加の許可)</h2>
+    <ol class="steps">
+        <li>生徒は参加コードと出席番号で申し込みます</li>
+        <li>クラスのタブの「参加の申し込み」に出るので、<span class="btn">許可する</span>。名簿と番号が合う人は <span class="btn">名簿の番号と合う人をまとめて許可</span> でまとめて許可できます</li>
+        <li>許可した生徒にだけ、配信が届きます</li>
+    </ol>
+    <StmShot id="T05" caption="参加の申し込みとメンバー" />
+    <ul>
+        <li>同じ番号は1人しか許可できません。入れ替える時は、メンバーを左にスワイプして <span class="btn">許可を外す</span> してから許可します</li>
+    </ul>
+
+    <h2 id="timetable">5. 時間割と時間割変更を配信する</h2>
+    <h3>基本の時間割</h3>
+    <ol class="steps">
+        <li>時間割のタブで、曜日ごとの時間割を作ります(CSV で作ったクラスは入っています)</li>
+        <li><span class="btn">時間割を配信する</span> で、配る期間と曜日を決めて <span class="btn">配信する</span></li>
+    </ol>
+    <StmShot id="T06" caption="時間割のタブ" />
+    <StmShot id="T07" caption="時間割を配信する" />
+    <h3>時間割変更</h3>
+    <p>日を選んで、その日だけの変更(入れ替え・授業なしなど)を配信します。生徒に通知するかどうかを選べます。</p>
+    <StmShot id="T08" caption="時間割変更" />
+
+    <h2 id="items">6. 課題・小テスト・連絡を配信する</h2>
+    <p>課題・連絡のタブで、課題・小テスト・連絡を作って <span class="btn">配信する</span>。締め切りと見込み時間(20時間まで)を付けると、生徒が計画に置きやすくなります。</p>
+    <StmShot id="T09" caption="課題・連絡のタブ" />
+    <ul>
+        <li>配った後に直す・取り消すと、生徒の画面に「変更」「取り消し」の札が付きます</li>
+        <li>生徒から「クラスに提案する」で課題の提案が届くことがあります。確かめて配るか、見送ります(タブの数字が提案の数です)</li>
+    </ul>
+    <StmShot id="T10" caption="生徒からの提案" />
+
+    <h2 id="events">7. 行事を CSV でまとめて配信する</h2>
+    <p>課題・連絡のタブの下の <span class="btn">CSV から行事をまとめて配信・取り消し…</span> で、年間行事・月間行事の CSV を読み込み、配るクラスを選んで一度に配信できます。同じ行事を2回読み込んでも、二重には届きません。</p>
+    <StmShot id="T11" caption="CSV から行事をまとめて配信" />
+
+    <h2 id="exams">8. 定期考査(ミッション)を配信する</h2>
+    <p>ミッションのタブで、考査の期間と科目を配信します。生徒のミッションに入り、生徒はそれに向けて目標と準備の計画を立てます。</p>
+    <StmShot id="T12" caption="ミッションのタブ(考査の配信)" />
+
+    <h2 id="studying">9. 今、クラスで〇人が勉強中</h2>
+    <p>クラスのタブに、今タイマーを動かしている生徒の人数が出ます。誰かは出しません(生徒が「勉強中をクラスに知らせる」をオンにしている時だけ数えます)。</p>
+    <StmShot id="T13" caption="今、クラスで〇人が勉強中" />
+
+    <h2 id="demo">10. 生徒の見え方を確かめる</h2>
+    <p>左上の <span class="btn">生徒の見え方</span> で、今のクラスの配信を生徒と同じ画面で確かめられます。戻る時は <span class="btn">先生に戻る</span>。</p>
+    <StmShot id="T14" caption="生徒の見え方(デモ生徒)" />
+
+    <h2 id="coteach">11. ほかの先生と一緒に持つ・引き継ぐ<span class="badge-new">1.1</span></h2>
+    <p>1つのクラスを、担任・副担任・教科の先生など複数の先生で持てます。クラスの先生は、誰でも配信・許可・先生の招待ができます。</p>
+    <h3>先生を招待する</h3>
+    <ol class="steps">
+        <li>クラスのタブの「このクラスの先生」で <span class="btn">先生を招待…</span></li>
+        <li>名前を入れると、先生用の招待コードが出ます(生徒の参加コードとは別です)。<span class="btn">コードを送る</span> か <span class="btn">コードだけコピー</span> で、招待する先生に伝えます</li>
+    </ol>
+    <StmShot id="T15" caption="先生を招待(先生用の招待コード)" />
+    <h3>招待された先生</h3>
+    <ol class="steps">
+        <li>先生モードのクラスのタブで <span class="btn">招待コードでクラスを加える…</span></li>
+        <li>招待コードと名前を入れて <span class="btn">申し込む</span></li>
+        <li>クラスの先生が <span class="btn">先生にする</span> を押すと、配信できるようになります(それまでは見るだけです)</li>
+    </ol>
+    <StmShot id="T16" caption="招待コードでクラスを加える" />
+    <StmShot id="T17" caption="このクラスの先生と、先生の申し込み" />
+    <h3>担任を引き継ぐ</h3>
+    <p>次の先生を招待して「先生にする」を押してから、自分がクラスのタブの一番下の <span class="btn">このクラスの先生をやめる…</span> を押します。生徒は何もしなくてかまいません。</p>
+    <div class="tip">
+        <strong>自分の別の端末にもクラスを入れられます</strong>
+        iPad で作ったクラスを iPhone でも使う時は、iPhone の <span class="btn">招待コードでクラスを加える…</span> に同じ招待コードを入れます。承認なしで、すぐ入ります。
+    </div>
+
+    <h2 id="remove">12. クラスを消す・閉じる</h2>
+    <p>クラスのタブの一番下の <span class="btn">このクラスを消す…</span>。どうなるかはアプリが決めます。</p>
+    <ul>
+        <li><strong>許可した生徒がいない</strong>: 全部消します</li>
+        <li><strong>許可した生徒がいる</strong>: クラスを閉じます。生徒の画面には、今までに届いた課題・時間割が残ります</li>
+        <li><strong>ほかの先生がいる</strong>: 自分だけやめます(クラスは続きます)</li>
+    </ul>
+
+    <h2 id="faq">13. 困ったときは</h2>
+    <dl>
+        <dt>生徒の申し込みが出てこない</dt>
+        <dd><span class="btn">申し込みを読み直す</span> を押してください。生徒が iCloud にサインインしていないと申し込めません。</dd>
+        <dt>配信したのに生徒に届かない</dt>
+        <dd>その生徒を許可しているか、メンバーを確かめてください。生徒の端末で、届くまで少しかかることがあります。</dd>
+        <dt>「ほかの先生が先に直していました」と出た</dt>
+        <dd>同じクラスのほかの先生が、同じものを先に直していました。一覧を最新にしたので、確かめてからもう一度操作してください。</dd>
+        <dt>端末を替える・アプリを入れ直す</dt>
+        <dd>新しい端末の <span class="btn">招待コードでクラスを加える…</span> に、自分の招待コード(もう1台の端末か、同じクラスのほかの先生の「先生を招待…」で出たもの)を入れると、クラスが戻ります。名簿と学校名は端末だけに置いているので、貼り直してください。</dd>
+    </dl>
+</StudyMasterGuide>
