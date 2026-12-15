@@ -11,7 +11,8 @@ interface Props {
     /** 画像の下の説明 */
     caption: string;
     /** iPhone の縦長のスクショは細く出す */
-    device?: 'ipad' | 'iphone';
+    /** iPhone の縦長のスクショ・画面の上に出る小さな画面(sheet)は細く出す */
+    device?: 'ipad' | 'iphone' | 'sheet';
 }
 
 const { id, caption, device = 'ipad' } = Astro.props;
@@ -38,6 +39,7 @@ const src = file ? `/MathRunner-Lab/stm_guide/${id}.${file}` : null;
     }
     .stm-shot-ipad { max-width: 620px; }
     .stm-shot-iphone { max-width: 280px; }
+    .stm-shot-sheet { max-width: 380px; }
     .stm-shot img {
         width: 100%;
         border-radius: 14px;
@@ -59,6 +61,7 @@ const src = file ? `/MathRunner-Lab/stm_guide/${id}.${file}` : null;
         font-size: 0.9rem;
     }
     .stm-shot-iphone .stm-shot-placeholder { aspect-ratio: 9 / 19; }
+    .stm-shot-sheet .stm-shot-placeholder { aspect-ratio: 3 / 4; }
     .stm-shot-id {
         font-weight: 700;
         color: #3F8F89;
