@@ -10,6 +10,30 @@ import StmShot from '../components/StmShot.astro';
     audience="student"
     lead="一日の予定の中に勉強時間を先に置いて(計画)、やったことを残して(記録)、週や月でふりかえるアプリです。生徒は全部の機能を無料で使えます。クラスに入らなくても、一人で全部使えます。"
 >
+    <section class="quickstart" id="quickstart">
+        <h2>はじめにやること(5分)</h2>
+        <p>先に <strong>iPhone の「設定」の一番上で iCloud にサインイン</strong> しておいてください(App Store のサインインとは別です)。サインインしていないと、クラスに申し込めません。</p>
+        <ol class="steps">
+            <li>App Store で「スタディますたー」を入れる(無料)→ <a href="#start">1. はじめる</a></li>
+            <li>はじめの画面で <span class="btn">生徒としてはじめる</span></li>
+            <li>通知の確認が出たら <span class="btn">許可</span></li>
+            <li>左上の歯車(設定)で入れる
+                <ul>
+                    <li>「クラス」: 先生から聞いた<strong>参加コード</strong>と<strong>出席番号</strong> → <span class="btn">参加を申し込む</span> → <a href="#join">2. クラスに入る</a></li>
+                    <li>「生徒の情報」: 名前と学校名(学習レポートの PDF に載ります。先生には送られません)</li>
+                </ul>
+            </li>
+            <li>先生の許可を待つ</li>
+            <li>許可されたら、もう一度 歯車 →「クラス」で
+                <ul>
+                    <li><span class="btn">勉強中をクラスに知らせる</span> をオン → <a href="#studying">10. 今、クラスで〇人が勉強中</a></li>
+                    <li><span class="btn">届いた時間割を見る</span> → 選択科目を選ぶ(選択科目のあるクラスだけ)→ <a href="#join">選択科目を選ぶ</a></li>
+                </ul>
+            </li>
+        </ol>
+        <p class="note">使い始める前の日に「未記録」と出ることがありますが、気にしなくてかまいません。</p>
+    </section>
+
     <div class="toc">
         <p>もくじ</p>
         <ol>
