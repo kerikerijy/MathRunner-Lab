@@ -1,6 +1,6 @@
 ---
 // スタディますたーの使い方のページのスクショ(2026-12-15)。
-// public/stm_guide/<id>.png を置くと画像が出る。まだ無い時は「撮るスクショ」の枠を出す(撮り忘れが一目で分かる)。
+// public/stm_guide/<id>.png を置くと画像が出る。まだ無い時は「撮るスクショ」の枠を出す(撮り忘れが一目で分かる。手元の astro dev だけ)。
 // 撮るものの一覧は StudyMaster の .agent/prep/2026-12-15_使い方のページ.md
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,8 +18,11 @@ interface Props {
 const { id, caption, device = 'ipad' } = Astro.props;
 const file = ['png', 'jpg', 'jpeg'].find((ext) => fs.existsSync(path.join(process.cwd(), 'public', 'stm_guide', `${id}.${ext}`)));
 const src = file ? `/MathRunner-Lab/stm_guide/${id}.${file}` : null;
+// まだ撮っていない枠は、手元(astro dev)だけに出す。公開するページには何も出さない(2026-12-17 ジュン「撮れていないところは仕方ないから、まず公開」)
+const showsPlaceholder = import.meta.env.DEV;
 ---
 
+{(src || showsPlaceholder) && (
 <figure class={`stm-shot stm-shot-${device}`}>
     {src ? (
         <img src={src} alt={caption} loading="lazy" />
@@ -31,6 +34,7 @@ const src = file ? `/MathRunner-Lab/stm_guide/${id}.${file}` : null;
     )}
     <figcaption>{caption}</figcaption>
 </figure>
+)}
 
 <style>
     .stm-shot {
