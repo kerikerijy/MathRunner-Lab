@@ -1,0 +1,18 @@
+---
+// スタディますたー 手順書の一覧(生徒の方)。2026-12-25
+import StudyMasterGuide from '../layouts/StudyMasterGuide.astro';
+import StmTutorialList from '../components/StmTutorialList.astro';
+---
+
+<StudyMasterGuide
+    title="手順書(生徒の方)"
+    audience="student"
+    kind="tutorial"
+    lead="やりたいことごとに、上から順にやれば終わる手順書です。はじめての人は S1 から。どれも PDF で保存・印刷できます。操作のくわしい説明は「説明書」にあります。"
+>
+    <StmTutorialList audience="student" />
+    <div class="tip">
+        <strong>先生へ</strong>
+        PDF は生徒に配ったり、クラスの掲示に使ったりしてかまいません。アプリが新しくなった時は、このページの PDF も新しくします。
+    </div>
+</StudyMasterGuide>

@@ -8,9 +8,14 @@ interface Props {
     /** 生徒用か先生用か(上の切り替えと色) */
     audience: 'student' | 'teacher';
     lead: string;
+    /** 説明書(調べる用)か手順書(やりたいこと別のチュートリアル)か。2026-12-25 */
+    kind?: 'guide' | 'tutorial';
 }
 
-const { title, audience, lead } = Astro.props;
+const { title, audience, lead, kind = 'guide' } = Astro.props;
+const base = '/MathRunner-Lab';
+const href = (a: 'student' | 'teacher', k: 'guide' | 'tutorial') =>
+    k === 'guide' ? `${base}/studymaster-guide-${a}/` : `${base}/studymaster-tutorials-${a}/`;
 ---
 
 <Layout title={`スタディますたー | ${title}`}>
@@ -24,8 +29,12 @@ const { title, audience, lead } = Astro.props;
         </div>
 
         <nav class="switch" aria-label="使い方の切り替え">
-            <a href="/MathRunner-Lab/studymaster-guide-student/" class={audience === 'student' ? 'active' : ''}>生徒の方</a>
-            <a href="/MathRunner-Lab/studymaster-guide-teacher/" class={audience === 'teacher' ? 'active' : ''}>先生の方</a>
+            <a href={href('student', kind)} class={audience === 'student' ? 'active' : ''}>生徒の方</a>
+            <a href={href('teacher', kind)} class={audience === 'teacher' ? 'active' : ''}>先生の方</a>
+        </nav>
+        <nav class="switch switch-kind" aria-label="説明書と手順書の切り替え">
+            <a href={href(audience, 'guide')} class={kind === 'guide' ? 'active' : ''}>📘 説明書(調べる)</a>
+            <a href={href(audience, 'tutorial')} class={kind === 'tutorial' ? 'active' : ''}>🧭 手順書(やりたいこと別)</a>
         </nav>
 
         <div class="content">
@@ -85,6 +94,32 @@ const { title, audience, lead } = Astro.props;
         font-weight: 700;
     }
     .stm-guide .switch a.active { background: var(--stm-accent); color: #fff; }
+    .stm-guide .switch-kind { margin-top: -0.8rem; }
+    .stm-guide .switch-kind a { padding: 0.3rem 1rem; font-size: 0.9rem; border-width: 1px; }
+
+    /* 手順書(2026-12-25) */
+    .stm-guide .tut-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; background: var(--stm-accent-light); border-radius: 14px; padding: 0.8rem 1.2rem; margin: 1rem 0 1.4rem; font-size: 0.95rem; }
+    .stm-guide .tut-meta dt { font-weight: 700; color: var(--stm-accent); margin: 0; }
+    .stm-guide .tut-meta dd { margin: 0; }
+    .stm-guide .tut-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.6rem 0 1rem; }
+    .stm-guide .tut-actions a { display: inline-block; padding: 0.45rem 1.1rem; border-radius: 999px; background: var(--stm-accent); color: #fff; text-decoration: none; font-weight: 700; }
+    .stm-guide .tut-actions a.sub { background: #fff; color: var(--stm-accent); border: 1.5px solid var(--stm-accent); }
+    .stm-guide .tut-step { border: 1.5px solid var(--stm-accent-light); border-left: 6px solid var(--stm-accent); border-radius: 14px; padding: 0.4rem 1.2rem 0.6rem; margin: 1.2rem 0; }
+    .stm-guide .tut-step h2 { border-left: none; padding-left: 0; margin: 0.6rem 0 0.4rem; font-size: 1.15rem; }
+    .stm-guide .tut-step .when { display: inline-block; font-size: 0.8rem; font-weight: 700; color: #fff; background: var(--stm-accent); border-radius: 6px; padding: 0 0.5rem; margin-right: 0.4rem; vertical-align: middle; }
+    .stm-guide ul.check { list-style: none; padding-left: 0.2rem; }
+    .stm-guide ul.check > li { position: relative; padding-left: 1.7rem; margin: 0.25rem 0; }
+    .stm-guide ul.check > li::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 1em; height: 1em; border: 2px solid var(--stm-accent); border-radius: 4px; background: #fff; }
+    .stm-guide .tut-more { font-size: 0.9rem; color: #5b6b6a; }
+    .stm-guide .tut-more a, .stm-guide .tut-step a { color: var(--stm-accent); }
+    .stm-guide .tut-list { list-style: none; padding: 0; display: grid; gap: 0.9rem; }
+    .stm-guide .tut-list li { border: 1.5px solid var(--stm-accent-light); border-radius: 16px; padding: 0.8rem 1.2rem; }
+    .stm-guide .tut-list .code { display: inline-block; min-width: 2.2rem; font-weight: 800; color: var(--stm-accent); }
+    .stm-guide .tut-list .t { font-weight: 700; font-size: 1.08rem; color: #1f2a2a; text-decoration: none; }
+    .stm-guide .tut-list .s { margin: 0.2rem 0 0.4rem; color: #3b4a49; font-size: 0.95rem; }
+    .stm-guide .tut-list .links a { font-size: 0.9rem; color: var(--stm-accent); font-weight: 700; margin-right: 1rem; }
+    .stm-guide .print-only { display: none; }
+
     .stm-guide .content {
         background: #fff;
         border: 1.5px solid var(--stm-accent-light);
@@ -131,12 +166,13 @@ const { title, audience, lead } = Astro.props;
         font-size: 0.95rem;
     }
     .stm-guide .tip { background: var(--stm-accent-light); }
+    .stm-guide .tip a { color: var(--stm-accent); font-weight: 600; }
     .stm-guide .quickstart { border: 2px solid var(--stm-accent); border-radius: 14px; padding: 0.4rem 1.2rem 0.8rem; margin: 1.2rem 0 1.6rem; }
     .stm-guide .quickstart h2 { margin-top: 0.6rem; }
     .stm-guide .quickstart ul { padding-left: 1.2rem; margin: 0.2rem 0; }
     .stm-guide .quickstart .note { font-size: 0.9em; opacity: 0.75; }
     .stm-guide .warn { background: #FDECEA; }
-    .stm-guide .tip strong, .stm-guide .warn strong { display: block; }
+    .stm-guide .tip > strong:first-child, .stm-guide .warn > strong:first-child { display: block; }
     .stm-guide .badge-new {
         font-size: 0.7rem;
         background: #E0544B;
@@ -166,5 +202,37 @@ const { title, audience, lead } = Astro.props;
     @media (max-width: 600px) {
         .stm-guide { padding: 1rem; }
         .stm-guide .content { padding: 1.2rem; }
+    }
+    /* 印刷・PDF(手順書は1つが A4 1〜2枚になるように) */
+    @page { size: A4; margin: 12mm 12mm 14mm; }
+    @media print {
+        html, body { background: #fff !important; }
+        .stm-guide { max-width: none; padding: 0; font-size: 10.5pt; line-height: 1.6; }
+        .stm-guide .nav-back, .stm-guide .switch, .stm-guide .footer-links, .stm-guide .tut-actions, .stm-guide .no-print { display: none !important; }
+        .stm-guide .print-only { display: block; }
+        .stm-guide .header { display: flex; align-items: center; gap: 0.6rem; text-align: left; margin-bottom: 0.6rem; }
+        .stm-guide .header-icon { width: 40px; height: 40px; border-radius: 10px; box-shadow: none; }
+        .stm-guide .header h1 { font-size: 13pt; margin: 0; }
+        .stm-guide .header p { font-size: 10pt; }
+        .stm-guide .content { border: none; box-shadow: none; padding: 0; border-radius: 0; }
+        .stm-guide h2 { margin-top: 1rem; font-size: 12.5pt; }
+        .stm-guide .tut-step h2 { font-size: 12pt; margin: 0.3rem 0 0.2rem; }
+        .stm-guide ul.check > li { margin: 0.1rem 0; }
+        .stm-guide figcaption { font-size: 8.5pt !important; margin-top: 0.1rem !important; }
+        .stm-guide .btn { font-size: 0.95em; }
+        .stm-guide .tut-step { margin: 0.6rem 0; padding: 0.2rem 0.9rem 0.4rem; break-inside: auto; }
+        .stm-guide .tut-step h2 { break-after: avoid; }
+        .stm-guide ul.check > li, .stm-guide .tut-meta { break-inside: avoid; }
+        .stm-guide .lead { font-size: 10.5pt; margin: 0.2rem 0; }
+        .stm-guide .tut-meta { padding: 0.4rem 0.9rem; margin: 0.5rem 0 0.8rem; font-size: 9.5pt; }
+        .stm-guide .tip { padding: 0.5rem 0.9rem; font-size: 9.5pt; }
+        .stm-guide .tip, .stm-guide .warn, .stm-guide figure { break-inside: avoid; }
+        .stm-guide figure { margin: 0.4rem auto 0.6rem !important; }
+        .stm-guide figure.stm-shot-ipad { max-width: 42% !important; }
+        .stm-guide figure.stm-shot-iphone { max-width: 19% !important; }
+        .stm-guide figure.stm-shot-sheet { max-width: 24% !important; }
+        .stm-guide figure img { box-shadow: none !important; }
+        .stm-guide * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .stm-guide .print-url { margin-top: 1rem; font-size: 8.5pt; color: #5b6b6a; border-top: 1px solid #d5e3e1; padding-top: 0.3rem; }
     }
 </style>

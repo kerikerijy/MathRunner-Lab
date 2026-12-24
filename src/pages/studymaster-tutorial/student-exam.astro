@@ -1,0 +1,81 @@
+---
+// 手順書 S3 定期考査を1回やりきる(ミッション)(2026-12-25)
+// 「やること」の段(StudyMaster の MissionTodo.swift)と同じ順・同じ言葉で書く。
+import StudyMasterTutorial from '../../layouts/StudyMasterTutorial.astro';
+import StmShot from '../../components/StmShot.astro';
+const g = '/MathRunner-Lab/studymaster-guide-student/';
+---
+
+<StudyMasterTutorial slug="student-exam">
+    <div class="tip">
+        <strong>はじめに: ミッションの勉強時間に数えるのは、この2つだけ</strong>
+        <ul>
+            <li><strong>ミッションのカード</strong>(右パネルの「現国 模試」のようなカード)から置いた勉強・集中タイマーで「ミッション」から選んだ勉強</li>
+            <li><strong>ミッションにつないだ課題</strong>の勉強</li>
+        </ul>
+        ふつうの科目のカード(「現国」だけ)で置いた勉強は、準備の期間中でも数えません。後から入れ直すこともできないので、テスト勉強は最初からミッションのカードで。
+    </div>
+
+    <section class="tut-step">
+        <h2><span class="when">ミッションが届いた日</span>目標と計画を立てる(10〜15分)</h2>
+        <p>ミッションのタブに、先生が配ったミッションが入っています(一人で使う人は、ミッションのタブの <span class="btn">+</span> で作ります)。ミッションを開くと、上の「やること」に進め方が順に並び、今やるものに「今ここ」が付きます。</p>
+        <ul class="check">
+            <li><strong>① 準備の時間を計画に置く</strong>: <span class="btn">計画と記録へ</span> → 準備の期間の日(準備を始める日〜試験の前の日)に、右パネルの<strong>ミッションのカード</strong>を置く。科目が決まっていなければ「未定」のカードで時間だけ押さえる</li>
+            <li><strong>② 合計の目標を立てる</strong>: <span class="btn">目標を立てる</span> → 置いた計画を見ながら、準備にかける合計の時間を決める</li>
+            <li><strong>③ 科目に割り振る</strong>: <span class="btn">割り振る</span> → 合計を科目に分ける(科目ごとの目標点も入れられます)。「あと〇分 割り振れます」がなくなれば済み</li>
+            <li>課題(冬休みの課題など)もテストの準備にするなら、「準備にする課題」の <span class="btn">課題をつなぐ</span></li>
+            <li>先生に出すように言われたら、<span class="btn">レポート</span> → <strong>① 計画のレポート</strong> を PDF にして出す</li>
+        </ul>
+        <StmShot id="S14" caption="ミッションの画面。上に状態と「やること」が並ぶ" />
+        <StmShot id="S14b" caption="置いた「未定」のカードは、押して「▾」から別のカードに替えられる" device="iphone" />
+        <p class="tut-more">前のミッションの振り返りで決めた「次で変えること」があれば、目標の画面に「前回決めたこと」として出ます。目標と計画に入れておきましょう。</p>
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">準備の期間(毎日)</span>④ 毎日記録する(1分)</h2>
+        <ul class="check">
+            <li>テスト勉強は、計画に置いたミッションのカードどおりに。集中タイマーは「ミッション」から選ぶ(緑の「✓ … の勉強時間に数えます」が出ていれば OK)</li>
+            <li>寝る前に <span class="btn">記録完了</span></li>
+            <li>ときどきミッションの画面で、進み具合を「済んでいてほしい量」と比べる。遅れていたら、この先の日に計画を足す</li>
+            <li>途中で見直す時は、<span class="btn">レポート</span> → <strong>② 学習レポート</strong>(ここまでの実績と、この後の計画)</li>
+        </ul>
+        <StmShot id="S10" caption="タイマーの科目の下に「「1月模試」に数える」と出ていれば数えている" />
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">試験の日</span>時間割で試験のコマを確かめる</h2>
+        <ul class="check">
+            <li>先生が試験の時間を決めていれば、時間割のそのコマに<strong>紺の太い枠</strong>と「試験」の札が付きます</li>
+            <li>試験が終わった科目から、振り返りの「手応え」を忘れないうちに入れる</li>
+        </ul>
+        <StmShot id="S13b" caption="試験のコマに紺の枠と「試験」の札" />
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">最後の日から</span>⑤ 振り返る(10分)</h2>
+        <ul class="check">
+            <li>ミッションの画面の「振り返り」で、手応えと、答案が返った科目から点数を入れる</li>
+            <li>「準備 × 結果」の図で、準備の量と結果の関係を見る</li>
+            <li>「次のミッションで変えること」を1〜3個入れる(いつ・何を・どれだけ、で書く)</li>
+            <li><span class="btn">レポート</span> → <strong>③ 振り返りレポート</strong>。先生に出すように言われたら PDF にして出す</li>
+        </ul>
+        <StmShot id="S15" caption="ミッションのふりかえり" />
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">次のミッション</span>決めたことを引き継ぐ</h2>
+        <ul class="check">
+            <li>次のミッションの目標の画面に、前回決めた「次で変えること」が出る(同じ種類で前に終わったミッションが自動で選ばれます。「教訓にする」で選び直せます)</li>
+            <li>次の振り返りで「前回決めたこと、できた?」と聞かれる</li>
+        </ul>
+    </section>
+
+    <div class="tip">
+        <strong>つまずきやすいところ</strong>
+        <ul>
+            <li>勉強したのにミッションの時間が増えない → ふつうの科目のカードで置いていないか確かめる。課題の勉強は、その課題をミッションにつなぐと数えます</li>
+            <li>目標を決めていなくても、ミッションのカードから置いた勉強は数えます。先に置き始めてかまいません</li>
+        </ul>
+        くわしくは <a href={`${g}#mission`}>説明書 8. ミッション</a>・<a href={`${g}#report`}>9. 学習レポート</a>
+    </div>
+</StudyMasterTutorial>

@@ -1,0 +1,20 @@
+---
+// 手順書の一覧(生徒用・先生用のページで使う。2026-12-25)
+import { stmTutorials, tutorialURL, tutorialPDF, type StmAudience } from '../data/stmTutorials';
+
+interface Props {
+    audience: StmAudience;
+}
+const { audience } = Astro.props;
+const list = stmTutorials.filter((t) => t.audience === audience);
+---
+
+<ul class="tut-list">
+    {list.map((t) => (
+        <li>
+            <span class="code">{t.code}</span><a class="t" href={tutorialURL(t)}>{t.title}</a>
+            <p class="s">{t.summary}(目安: {t.time})</p>
+            <p class="links"><a href={tutorialURL(t)}>Web で見る →</a><a href={tutorialPDF(t)} download>📄 PDF</a></p>
+        </li>
+    ))}
+</ul>

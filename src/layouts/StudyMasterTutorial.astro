@@ -1,0 +1,40 @@
+---
+// スタディますたーの手順書1つ分の外枠(2026-12-25)。題・かかる時間などは src/data/stmTutorials.ts から引く。
+// 印刷すると、そのまま A4 の PDF になる見た目にしてある(StudyMasterGuide.astro の @media print)。
+import StudyMasterGuide from './StudyMasterGuide.astro';
+import { stmTutorials, tutorialBySlug, tutorialURL, tutorialPDF } from '../data/stmTutorials';
+
+interface Props {
+    slug: string;
+}
+
+const { slug } = Astro.props;
+const t = tutorialBySlug(slug);
+const siblings = stmTutorials.filter((x) => x.audience === t.audience);
+const index = siblings.findIndex((x) => x.slug === slug);
+const next = siblings[index + 1];
+const listURL = `/MathRunner-Lab/studymaster-tutorials-${t.audience}/`;
+const guideURL = `/MathRunner-Lab/studymaster-guide-${t.audience}/`;
+const fullURL = `https://kerikerijy.github.io${tutorialURL(t)}`;
+---
+
+<StudyMasterGuide title={`手順書 ${t.code} ${t.title}`} audience={t.audience} kind="tutorial" lead={t.summary}>
+    <dl class="tut-meta">
+        <dt>対象</dt><dd>{t.audience === 'student' ? '生徒' : '先生'}</dd>
+        <dt>かかる時間</dt><dd>{t.time}</dd>
+        <dt>用意するもの</dt><dd>{t.needs}</dd>
+    </dl>
+    <div class="tut-actions">
+        <a href={tutorialPDF(t)} download>📄 PDF で保存・印刷</a>
+        <a href={listURL} class="sub">手順書の一覧</a>
+        <a href={guideURL} class="sub">説明書(くわしく)</a>
+    </div>
+    <p class="tut-more no-print">□ は、済んだら印を付ける欄です。紙に印刷しても使えます。</p>
+
+    <slot />
+
+    {next && (
+        <p class="tut-more no-print">次の手順書 → <a href={tutorialURL(next)}>{next.code} {next.title}</a></p>
+    )}
+    <p class="print-only print-url">スタディますたー 手順書 {t.code}「{t.title}」 最新版: {fullURL}</p>
+</StudyMasterGuide>

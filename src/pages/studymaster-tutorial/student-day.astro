@@ -1,0 +1,40 @@
+---
+// 手順書 S2 1日の流れ(2026-12-25)
+import StudyMasterTutorial from '../../layouts/StudyMasterTutorial.astro';
+import StmShot from '../../components/StmShot.astro';
+const g = '/MathRunner-Lab/studymaster-guide-student/';
+---
+
+<StudyMasterTutorial slug="student-day">
+    <section class="tut-step">
+        <h2><span class="when">朝(か前の晩)</span>今日の計画を見る(1分)</h2>
+        <ul class="check">
+            <li>計画と記録の「日」で、今日の時間割と予定を見る(時間割変更のコマには橙の枠と「変」の札)</li>
+            <li>勉強する時間を計画の列に置く。テスト勉強は<strong>右パネルのミッションのカード</strong>から置く</li>
+            <li>課題・小テスト・連絡のタブで、新しく届いたもの(「新着」「変更」の札)を見る</li>
+        </ul>
+        <StmShot id="S04" caption="計画と記録(日)。左が計画、右が実績" />
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">放課後・家で</span>勉強はタイマーで</h2>
+        <ul class="check">
+            <li>上のタイマーのボタン → 何を勉強するかを選ぶ(上から 今日の計画 → ミッション → 課題 → そのほか)</li>
+            <li>テスト勉強は「ミッション」から選ぶ。緑の「✓ … の勉強時間に数えます」が出ていれば OK</li>
+            <li>終わったら <span class="btn">止めて記録する</span>(そのまま実績に入ります)</li>
+            <li>タイマーを使わなかった勉強は、実績の列に自分で置く</li>
+        </ul>
+        <StmShot id="S09" caption="ミッションの科目を選ぶと「✓ … の勉強時間に数えます」" />
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">寝る前</span>記録を終える(1分)</h2>
+        <ul class="check">
+            <li>実績の列を見て、抜けている勉強があれば置く(計画どおりなら <span class="btn">計画を全て実績へ写す</span>)</li>
+            <li>出した課題は、課題・小テスト・連絡のタブで左にスワイプして <span class="btn">提出済みにする</span>(小テストは実施日が過ぎると自動で済みになります)</li>
+            <li><span class="btn">記録完了</span> → 「この日はどうだった?」を1つ選んで <span class="btn">記録を終える</span></li>
+        </ul>
+        <StmShot id="S10b" caption="一日の記録を終える" />
+        <p class="tut-more">あとで直す時は <span class="btn">もう一度開く</span>。くわしくは <a href={`${g}#plan`}>説明書 3. 計画と記録</a></p>
+    </section>
+</StudyMasterTutorial>

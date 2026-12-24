@@ -1,0 +1,48 @@
+---
+// 手順書 T3 定期考査を1回回す(ミッション)(2026-12-25)
+import StudyMasterTutorial from '../../layouts/StudyMasterTutorial.astro';
+import StmShot from '../../components/StmShot.astro';
+const g = '/MathRunner-Lab/studymaster-guide-teacher/';
+---
+
+<StudyMasterTutorial slug="teacher-exam">
+    <section class="tut-step">
+        <h2><span class="when">準備を始める日の前</span>ミッションを配る(10分)</h2>
+        <ul class="check">
+            <li>ミッションのタブの <span class="btn">+</span> → 種類(定期考査・単元/課題テスト・模試・検定)・期間・科目を入れる</li>
+            <li><strong>準備を始める日</strong>を決める(例: 試験の2週間前)。この日から、生徒のミッションのカードの勉強を数えます</li>
+            <li>「試験の時間割」で、科目ごとに日と限を選ぶ(まだ決まっていなければ空のまま配り、後で足して配信し直せます)</li>
+            <li>考査の準備にする課題(冬休みの課題など)を「準備にする課題」でつなぐ</li>
+            <li><span class="btn">配信する</span></li>
+        </ul>
+        <StmShot id="T12b" caption="ミッションを直す。試験の時間割と準備にする課題" />
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">同じころ</span>試験の日の時間割を配る(5分)</h2>
+        <ul class="check">
+            <li>試験の日は <span class="btn">時間割を配信する…</span> → <span class="btn">特別時間割</span>(か時間割変更)で配る。<strong>ミッションは時間割を変えません</strong></li>
+            <li>配信したミッションを開いて、科目ごとの試験の日と限に橙の注意が出ていないか確かめる(時間割のそのコマが同じ科目の時だけ、生徒の画面に紺の枠が付きます)</li>
+        </ul>
+        <StmShot id="T12" caption="配信したミッション。時間割と合っていない時は注意が出る" />
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">配った後の HR</span>生徒に伝える(5分)</h2>
+        <ul class="check">
+            <li>生徒に<strong>手順書 S3「定期考査を1回やりきる」</strong>を配る</li>
+            <li>「テスト勉強は<strong>ミッションのカード</strong>から置く。集中タイマーは<strong>『ミッション』から選ぶ</strong>。ふつうの科目のカードは数えない」と伝える</li>
+            <li>計画を見たい時は、生徒に <strong>① 計画のレポート</strong> の PDF を出してもらう(生徒の記録は、アプリから先生には届きません)</li>
+        </ul>
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">準備の期間・試験の後</span>レポートを集める</h2>
+        <ul class="check">
+            <li>途中で様子を見る時は、<strong>② 学習レポート</strong>(ここまでの実績と、この後の計画)を出してもらう</li>
+            <li>最後の日から、生徒は点数と「次のミッションで変えること」を入れます。<strong>③ 振り返りレポート</strong>を出してもらい、面談などに使う</li>
+            <li>①②③は同じ形なので、並べると計画のどこで崩れたかが分かります</li>
+        </ul>
+        <p class="tut-more">くわしくは <a href={`${g}#exams`}>説明書 8. ミッション</a></p>
+    </section>
+</StudyMasterTutorial>

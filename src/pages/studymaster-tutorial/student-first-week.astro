@@ -1,0 +1,70 @@
+---
+// 手順書 S1 はじめての1週間(2026-12-25)
+import StudyMasterTutorial from '../../layouts/StudyMasterTutorial.astro';
+import StmShot from '../../components/StmShot.astro';
+const g = '/MathRunner-Lab/studymaster-guide-student/';
+---
+
+<StudyMasterTutorial slug="student-first-week">
+    <section class="tut-step">
+        <h2><span class="when">1日目</span>アプリを入れて、クラスに申し込む(10分)</h2>
+        <ul class="check">
+            <li>iPhone・iPad の「設定」の一番上で、<strong>iCloud にサインイン</strong>しているか確かめる(App Store のサインインとは別)</li>
+            <li>App Store で「スタディますたー」を入れる(無料)</li>
+            <li>はじめの画面で <span class="btn">生徒としてはじめる</span>。通知の確認は <span class="btn">許可</span></li>
+            <li>左上の歯車(設定)→「クラス」に、先生から聞いた<strong>参加コード</strong>と<strong>出席番号</strong>を入れて <span class="btn">参加を申し込む</span></li>
+            <li>設定の「生徒の情報」に名前と学校名を入れる(学習レポートの PDF に載るだけで、先生には送られません)</li>
+        </ul>
+        <StmShot id="S02" caption="設定の「クラス」。参加コードと出席番号を入れる" />
+        <p class="tut-more">クラスに入らず、一人で使ってもかまいません。その時は申し込みを飛ばして、次の「いつもの予定」へ。くわしくは <a href={`${g}#join`}>説明書 2. クラスに入る</a></p>
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">先生が許可したら</span>クラスの設定を済ませる(2分)</h2>
+        <ul class="check">
+            <li>設定の「クラス」にクラス名が出たら、許可が出ています</li>
+            <li><span class="btn">勉強中をクラスに知らせる</span> をオンにする(名前は出ず、人数だけが出ます)</li>
+            <li>選択科目のあるクラスは、<span class="btn">届いた時間割を見る</span> → 下の「選択科目」で、自分が取っている科目を選ぶ</li>
+        </ul>
+        <StmShot id="S03b" caption="届いた時間割の下の「選択科目」" />
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">1〜2日目</span>いつもの予定を作る(5分)</h2>
+        <p>部活・塾・習い事など、毎週同じ予定を一度だけ入れます。授業は先生の時間割が入るので、入れなくてかまいません。</p>
+        <ul class="check">
+            <li>計画と記録で <span class="btn">いつもの予定を直す…</span> → 曜日ごとに予定を入れて <span class="btn">保存する</span></li>
+            <li><span class="btn">この週に読み込む</span> で、今週の計画に入れる</li>
+            <li>毎日の勉強の時間も「いつもの予定」に入れておくと、毎週の計画が楽になります(例: 平日 20:00〜21:00 勉強)</li>
+        </ul>
+        <StmShot id="S07" caption="いつもの予定の画面" />
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">毎日</span>計画を置いて、記録を終える(1〜2分)</h2>
+        <ul class="check">
+            <li>その日の勉強の時間を、計画の列に置く(置き場の科目をタップして、計画の列の時間をタップ)</li>
+            <li>勉強する時は集中タイマーを使う(止めると、そのまま実績に入ります)</li>
+            <li>寝る前に、実績の列の上の <span class="btn">記録完了</span> → 「この日はどうだった?」を1つ選んで <span class="btn">記録を終える</span></li>
+        </ul>
+        <p class="tut-more">1日の流れは <a href="/MathRunner-Lab/studymaster-tutorial/student-day/">手順書 S2</a> に、くわしく書いてあります。</p>
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">週末</span>1週間をふりかえる(3分)</h2>
+        <ul class="check">
+            <li>計画と記録の上の切り替えを「週」にして、1週間の積み重ねを見る</li>
+            <li>学習レポートで「今週」を見る(PDF にして先生に出すこともできます)</li>
+            <li>次の週に <span class="btn">この週に読み込む</span> で、いつもの予定を入れる</li>
+        </ul>
+        <StmShot id="S06" caption="計画と記録(週)" />
+    </section>
+
+    <div class="tip">
+        <strong>つまずきやすいところ</strong>
+        <ul>
+            <li>参加を申し込めない → iCloud にサインインしているか確かめる。参加コードに 0・O・1・I は使いません</li>
+            <li>使い始める前の日に「未記録」と出る → 気にしなくてかまいません</li>
+        </ul>
+    </div>
+</StudyMasterTutorial>

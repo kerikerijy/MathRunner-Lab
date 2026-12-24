@@ -1,0 +1,53 @@
+---
+// 手順書 S4 スタます係の仕事(2026-12-25)
+// 提案はクラスに入って許可された生徒なら誰でもできる(アプリでは人を絞らない)。係はクラスの決まりとして勧める。
+import StudyMasterTutorial from '../../layouts/StudyMasterTutorial.astro';
+import StmShot from '../../components/StmShot.astro';
+const g = '/MathRunner-Lab/studymaster-guide-student/';
+---
+
+<StudyMasterTutorial slug="student-kakari">
+    <div class="tip">
+        <strong>スタます係とは</strong>
+        先生が授業や黒板で出した課題・小テストを、アプリに入れて「クラスに提案する」係です。先生が確かめて配ると、<strong>クラス全員の課題・小テスト・連絡のタブに届きます</strong>。みんなが締切と見込み時間を見て、計画に置けるようになります。
+        いろいろな人が同じものを提案すると、先生が確かめる手間が増え、混乱のもとになります。<strong>提案は係(1〜2人)にまかせて</strong>、ほかの人は係に伝えるようにしましょう。
+    </div>
+
+    <section class="tut-step">
+        <h2><span class="when">課題・小テストが出たら</span>アプリに入れて提案する(1件1分)</h2>
+        <ul class="check">
+            <li>課題・小テスト・連絡のタブで、先生からもう届いていないか確かめる(届いていれば提案はいりません)</li>
+            <li><span class="btn">自分で追加</span> → 種類を「課題」か「小テスト」にする</li>
+            <li>科目・内容(例: 問題集 p.40〜45 / 単語テスト Unit5)・くわしく(範囲など)を入れる</li>
+            <li>締切(小テストは実施日)と「いつまで」(SHR まで・〇限まで)を入れる</li>
+            <li>見込み時間(小テストは勉強する時間)を、クラスのふつうの人の目安で入れる</li>
+            <li>下の <span class="btn">クラスに提案する</span> を押す</li>
+        </ul>
+        <StmShot id="S11b" caption="「自分で追加」で中身を入れて、下の「クラスに提案する」" />
+        <p class="tut-more">提案したものは、自分の課題には入りません。先生が配ると、ほかの人と同じように届きます。</p>
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">提案した後</span>先生の答えを確かめる</h2>
+        <ul class="check">
+            <li>課題・小テスト・連絡のタブの「先生に提案したもの」で、どうなったかを見る</li>
+        </ul>
+        <ul>
+            <li>「確認待ち」→ 先生がまだ見ていません。待ちます</li>
+            <li>「配られました」→ 上の課題に届いています。済み</li>
+            <li>「見送り」→ 先生が配らないことにしました。理由が分からなければ先生に聞く</li>
+            <li>済んだ提案は、左にスワイプで消せます</li>
+        </ul>
+    </section>
+
+    <div class="tip">
+        <strong>係の決まり</strong>
+        <ul>
+            <li>人の名前は書かない(提案は先生に届き、配られるとクラス全員に見えます)</li>
+            <li>先生の出し方と同じ書き方にそろえる(科目・ページ・範囲)。分からない時は、提案する前に先生に聞く</li>
+            <li>締切や範囲が変わった時は、係から先生に伝える(配った後の直しは先生がします)</li>
+            <li>連絡(行事の持ち物など)は先生からだけ届きます。係は提案できません</li>
+        </ul>
+        くわしくは <a href={`${g}#tasks`}>説明書 6. 課題・小テスト・連絡</a>
+    </div>
+</StudyMasterTutorial>

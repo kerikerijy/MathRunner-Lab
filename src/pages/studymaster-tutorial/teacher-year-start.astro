@@ -1,0 +1,54 @@
+---
+// 手順書 T1 年度初めの準備(2026-12-25)
+import StudyMasterTutorial from '../../layouts/StudyMasterTutorial.astro';
+import StmShot from '../../components/StmShot.astro';
+const g = '/MathRunner-Lab/studymaster-guide-teacher/';
+---
+
+<StudyMasterTutorial slug="teacher-year-start">
+    <section class="tut-step">
+        <h2><span class="when">生徒に会う前</span>クラスを作る(10〜20分)</h2>
+        <ul class="check">
+            <li>自分の iPhone・iPad で iCloud にサインインしていることを確かめる(Apple アカウントのない学校の端末では、先生モードは使えません)</li>
+            <li>はじめの画面の「先生として使う」→ <span class="btn">先生としてはじめる</span> → 先生ライセンスを選ぶ(オファーコードがあれば <span class="btn">コードを使う</span>)</li>
+            <li>クラスのタブの <span class="btn">クラスを作る</span> で、クラス名と年度を入れる。学年全部をまとめて作る時は <span class="btn">CSV からまとめて作る</span></li>
+            <li>Excel から「出席番号」「名前」の2列をコピーして <span class="btn">名簿を貼り付ける</span>(名前はこの端末だけに置き、クラウドには送りません)</li>
+        </ul>
+        <StmShot id="T02" caption="作ったクラス。大きく出ている参加コードを生徒に伝える" />
+        <p class="tut-more">くわしくは <a href={`${g}#class`}>説明書 2. クラスを作る</a>・<a href={`${g}#roster`}>3. 名簿を入れる</a></p>
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">生徒に会う前</span>時間割と行事を配る(10〜20分)</h2>
+        <ul class="check">
+            <li>時間割・行事のタブの「基本時間割」を作る(CSV で作ったクラスは入っています)</li>
+            <li><span class="btn">時間割を配信する…</span> → <span class="btn">基本時間割</span> で、授業のある日だけを配る</li>
+            <li>始業式・入学式などの日は <span class="btn">特別時間割</span> で配る</li>
+            <li>年間行事・長期休みを <span class="btn">CSV から行事・休みをまとめて配信・取り消し…</span> で配る(休みの列に ○ を付けた行が、生徒の休日になります)</li>
+            <li>左上の <span class="btn">生徒の見え方</span> で、生徒と同じ画面で確かめる(戻る時は <span class="btn">先生に戻る</span>)</li>
+        </ul>
+        <StmShot id="T06m" caption="「時間割を配信する…」で配るものを選ぶ" />
+        <p class="tut-more">配った時間割から「学校のある日・休みの日」が決まり、生徒のミッションの計画に使われます。くわしくは <a href={`${g}#timetable`}>説明書 5章</a>・<a href={`${g}#events`}>7章</a></p>
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">最初の HR</span>生徒を迎える(15分)</h2>
+        <ul class="check">
+            <li>生徒に<strong>手順書 S1「はじめての1週間」</strong>を配る(PDF を印刷するか、リンクを送る)</li>
+            <li>参加コード(8文字)を黒板に書く。生徒は参加コードと出席番号で申し込む</li>
+            <li>クラスのタブの「参加の申し込み」で <span class="btn">名簿の番号と合う人をまとめて許可</span>(合わない人は1人ずつ確かめて <span class="btn">許可する</span>)</li>
+            <li>申し込めない生徒は、iPhone の「設定」の一番上で iCloud にサインインしているかを確かめてもらう</li>
+        </ul>
+        <StmShot id="T05" caption="参加の申し込み。名簿を入れていれば名前も出る" />
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">最初の週</span>スタます係を決めて、ほかの先生を招待する</h2>
+        <ul class="check">
+            <li>スタます係(1〜2人)を決め、<strong>手順書 S4「スタます係の仕事」</strong>を渡す。授業で出た課題・小テストを係が提案し、先生が確かめて配ります</li>
+            <li>「提案は係だけ。ほかの人は係に伝える」とクラスで決める(提案はアプリでは誰でもできるので、決まりで絞ります)</li>
+            <li>副担任・教科の先生と一緒に持つ時は、クラスのタブの <span class="btn">先生を招待…</span> で招待コードを渡す。申し込みが来たら <span class="btn">先生にする</span></li>
+        </ul>
+        <p class="tut-more">くわしくは <a href={`${g}#items`}>説明書 6章</a>・<a href={`${g}#coteach`}>11. ほかの先生と一緒に持つ</a></p>
+    </section>
+</StudyMasterTutorial>

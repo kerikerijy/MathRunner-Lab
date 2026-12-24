@@ -1,0 +1,46 @@
+---
+// 手順書 T2 毎週の運用(2026-12-25)
+import StudyMasterTutorial from '../../layouts/StudyMasterTutorial.astro';
+import StmShot from '../../components/StmShot.astro';
+const g = '/MathRunner-Lab/studymaster-guide-teacher/';
+---
+
+<StudyMasterTutorial slug="teacher-weekly">
+    <section class="tut-step">
+        <h2><span class="when">課題・小テストを出した時</span>配信する(1件1分)</h2>
+        <ul class="check">
+            <li>課題・連絡のタブの <span class="btn">+</span> → 種類(課題・小テスト・連絡)を選ぶ</li>
+            <li>科目・内容・締切(小テストは実施日)・「いつまで」を入れる</li>
+            <li><strong>見込みの目安</strong>を入れる(例: 30分〜1時間)。生徒はこれをもとに自分の見込み時間を決め、計画に置きます</li>
+            <li>考査の準備にする課題は、「準備にするミッション」でつなぐ(先生がつないだ課題は、生徒は外せません)</li>
+            <li>下の「生徒にはこう見えます」で確かめて <span class="btn">配信する</span></li>
+        </ul>
+        <StmShot id="T09a" caption="新しい配信。科目・内容・締切・見込みの目安を入れる" />
+        <p class="tut-more">配った後に直す・取り消すと、生徒の画面に「変更」「取り消し」の札が付きます。</p>
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">提案が来た時</span>スタます係の提案を確かめる(1件1分)</h2>
+        <ul class="check">
+            <li>課題・連絡のタブの数字が、生徒からの提案の数です。「生徒からの提案」を押す</li>
+            <li>中身の入った配信の画面が開くので、科目・内容・締切・見込みを直して <span class="btn">配信する</span>(クラス全員に届き、係の画面には「配られました」と出ます)</li>
+            <li>配らない時は <span class="btn">この提案を見送る</span>(係の画面に「見送り」と出ます)</li>
+        </ul>
+        <StmShot id="T10" caption="生徒からの提案" />
+        <div class="tip">
+            <strong>係にまかせると楽になります</strong>
+            授業で口頭や黒板で出した課題も、係が入れてくれれば、先生は確かめて配るだけで済みます。同じものが何件も届く時は、提案は係だけにするよう、クラスで決め直してください。
+        </div>
+    </section>
+
+    <section class="tut-step">
+        <h2><span class="when">時間割が変わる時</span>時間割変更・行事を配る</h2>
+        <ul class="check">
+            <li><span class="btn">時間割を配信する…</span> → <span class="btn">時間割変更</span> で、日を選んで変更を配る(生徒に通知するかを選べます)</li>
+            <li>行事は時間割・行事のタブの <span class="btn">行事を追加</span>、長い休みは <span class="btn">休みを追加</span></li>
+            <li>クラスのタブで「今、クラスで〇人が勉強中」を見て、声かけのきっかけにする(誰かは出ません)</li>
+        </ul>
+        <StmShot id="T08" caption="時間割変更。変わったコマは橙の枠で出る" />
+        <p class="tut-more">くわしくは <a href={`${g}#timetable`}>説明書 5章</a>・<a href={`${g}#items`}>6章</a>・<a href={`${g}#events`}>7章</a></p>
+    </section>
+</StudyMasterTutorial>

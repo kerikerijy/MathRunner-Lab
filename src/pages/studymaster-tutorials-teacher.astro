@@ -1,0 +1,18 @@
+---
+// スタディますたー 手順書の一覧(先生の方)。2026-12-25
+import StudyMasterGuide from '../layouts/StudyMasterGuide.astro';
+import StmTutorialList from '../components/StmTutorialList.astro';
+---
+
+<StudyMasterGuide
+    title="手順書(先生の方)"
+    audience="teacher"
+    kind="tutorial"
+    lead="やりたいことごとに、上から順にやれば終わる手順書です。はじめての方は T1 から。どれも PDF で保存・印刷できるので、ほかの先生にそのまま渡せます。操作のくわしい説明は「説明書」にあります。"
+>
+    <StmTutorialList audience="teacher" />
+    <div class="tip">
+        <strong>生徒に配る手順書</strong>
+        生徒用の手順書(<a href="/MathRunner-Lab/studymaster-tutorials-student/">S1〜S4</a>)も PDF にできます。年度初めは S1、考査の前は S3、スタます係には S4 を渡すと進めやすくなります。
+    </div>
+</StudyMasterGuide>
